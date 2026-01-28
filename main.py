@@ -21,8 +21,12 @@ def main():
     os.environ['CUDA_VISIBLE_DEVICES'] = ','.join(config.get('device', ['0', '1']))
 
     # Import trainer based on model type
-    if config['model_name'] == 'fedavg_baseline':
+    model_name = config['model_name']
+
+    if model_name == 'fedavg_baseline':
         from trainer_baseline import train
+    elif model_name in ['fed_l2p_bearing', 'fedavg_bearing_baseline']:
+        from trainer_bearing import train
     else:
         from trainer import train
 

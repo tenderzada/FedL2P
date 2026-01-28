@@ -1,0 +1,27 @@
+{
+    "prefix": "bearing_fedavg_baseline",
+    "dataset": "scutfd",
+    "data_file": "/mnt/data/scutfd/bearing_data.pkl",
+    "model_name": "fedavg_bearing_baseline",
+    "shuffle": true,
+    "init_cls": 8,
+    "increment": 8,
+    "device": ["0", "1"],
+    "seed": [1993],
+
+    "in_channels": 9,
+    "hidden_dim": 64,
+    "tuned_epoch": 10,
+    "init_lr": 0.001,
+    "batch_size": 64,
+    "weight_decay": 0.0001,
+    "optimizer": "adam",
+
+    "prompt_pool": false,
+    "freeze_backbone": false,
+
+    "num_clients": 5,
+    "clients_per_round": 2,
+    "fed_rounds": 50,
+    "local_epochs": 1
+}
