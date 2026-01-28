@@ -1,0 +1,29 @@
+{
+    "prefix": "fedavg_baseline",
+    "dataset": "cifar224",
+    "memory_size": 0,
+    "memory_per_class": 0,
+    "fixed_memory": false,
+    "shuffle": true,
+    "init_cls": 10,
+    "increment": 10,
+    "model_name": "fedavg_baseline",
+    "backbone_type": "vit_base_patch16_224",
+    "device": ["0", "1"],
+    "seed": [1993],
+
+    "tuned_epoch": 5,
+    "init_lr": 0.001,
+    "batch_size": 16,
+    "weight_decay": 0,
+    "min_lr": 1e-5,
+    "optimizer": "adam",
+    "scheduler": "constant",
+    "reinit_optimizer": true,
+
+    "num_clients": 5,
+    "clients_per_round": 2,
+    "fed_rounds": 50,
+    "local_epochs": 1,
+    "fed_aggregation": "fedavg"
+}
