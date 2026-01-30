@@ -368,7 +368,9 @@ class FederatedServerBearing:
         self.global_head_params = None
 
     def initialize_global_model(self, client):
-        self.global_prompt_params = client.get_prompt_parameters()
+        # Only get prompt parameters if the client supports them (not baseline)
+        if hasattr(client, 'get_prompt_parameters'):
+            self.global_prompt_params = client.get_prompt_parameters()
         self.global_head_params = client.get_head_parameters()
 
     def select_clients(self, round_idx, available_clients):
